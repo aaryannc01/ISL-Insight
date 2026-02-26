@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ISL Metadata System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="nav">
+    <a href="#match">Add Match</a>
+    <a href="#player">Add Player</a>
+    <a href="#highlight">Add Highlight</a>
+    <a href="#view">View Data</a>
+</div>
+<h1>ISL Metadata & Highlight Tracker</h1>
+
+<div class="container">
+
+<h2>Dashboard</h2>
+
+<div class="stats">
+
+    <div class="stat-box">
+        Matches<br>
+        {{ total_matches }}
+    </div>
+
+    <div class="stat-box">
+        Players<br>
+        {{ total_players }}
+    </div>
+
+    <div class="stat-box">
+        Highlights<br>
+        {{ total_highlights }}
+    </div>
+
+    <div class="stat-box">
+        Goals<br>
+        {{ total_goals }}
+    </div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<form method="get">
+
+    <input type="text" name="search"
+           placeholder="Search by player, team, or tag">
+
+    <button type="submit">Search</button>
+
+</form>
+
+</div>
+
+<!-- ADD MATCH -->
+
+<div class="container">
+<h2 id="match">Add Match</h2>
+
+<form action="/add_match" method="post">
+
+    Team 1: <input name="team1" required><br><br>
+    Team 2: <input name="team2" required><br><br>
+    Venue: <input name="venue" required><br><br>
+    Date: <input name="date" required><br><br>
+    Score: <input name="score" required><br><br>
+    Winner: <input name="winner" required><br><br>
+
+    YouTube Highlight Link:
+    <input name="video_link" placeholder="https://youtube.com/..." required>
+    <br><br>
+
+    <button>Add Match</button>
+
+</form>
+</div>
+
+<hr>
+
+<!-- ADD PLAYER -->
+
+<div class="container">
+<h2 id="player">Add Player</h2>
+
+<form action="/add_player" method="post">
+
+    Name: <input name="name" required><br><br>
+    Team: <input name="team" required><br><br>
+    Position: <input name="position" required><br><br>
+
+    <button>Add Player</button>
+
+</form>
+</div>
+
+<hr>
+
+<!-- ADD HIGHLIGHT -->
+
+<div class="container">
+<h2 id="highlight">Add Highlight</h2>
+
+<form action="/add_highlight" method="post">
+
+    Match ID: <input name="match_id" required><br><br>
+    Minute: <input name="minute" required><br><br>
+    Title: <input name="title" required><br><br>
+    Player: <input name="player" required><br><br>
+
+    Event Type:
+    <select name="event_type">
+        <option>Goal</option>
+        <option>Assist</option>
+        <option>Yellow Card</option>
+        <option>Red Card</option>
+        <option>Save</option>
+    </select>
+
+    <br><br>
+
+    Tags (comma separated):<br>
+    <input name="tags" required><br><br>
+
+    <button>Add Highlight</button>
+
+</form>
+</div>
+
+<hr>
+
+<!-- MATCHES -->
+
+<h2 id="view">Matches</h2>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Teams</th>
+    <th>Score</th>
+    <th>Highlights</th>
+</tr>
+
+{% for m in matches %}
+<tr>
+    <td>{{ m[0] }}</td>
+    <td>{{ m[1] }} vs {{ m[2] }}</td>
+    <td>{{ m[5] }}</td>
+    <td>
+    <a href="{{ m[7] }}" target="_blank" class="video-btn">
+        ▶
+    </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<h2>Match Summaries</h2>
+
+<div class="container">
+
+{% for m in matches %}
+
+<p>
+<strong>{{ m[1] }} vs {{ m[2] }}</strong><br>
+{{ match_summaries[m[0]] }}
+</p>
+
+<hr>
+
+{% endfor %}
+
+</div>
+
+<hr>
+
+<!-- HIGHLIGHTS -->
+
+<h2>Highlights</h2>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Match</th>
+    <th>Minute</th>
+    <th>Title</th>
+    <th>Player</th>
+    <th>Event</th>
+    <th>Tags</th>
+</tr>
+
+{% for h in highlights %}
+<tr>
+    <td>{{ h[0] }}</td>
+    <td>{{ h[1] }} vs {{ h[2] }}</td>
+    <td>{{ h[3] }}'</td>
+    <td>{{ h[4] }}</td>
+    <td>{{ h[5] }}</td>
+    <td>{{ h[6] }}</td>
+    <td>{{ h[7] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<div class="footer">
+    Developed by Aaryan    |    ISL Metadata System
+</div>
+
+</body>
+</html>
